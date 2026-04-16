@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUDIW — Esquema de Certificación de Ciberseguridad</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    /* Nuevo esquema claro */
+    --bg: #f4f7f9;          /* Fondo principal más claro */
+    --bg2: #ffffff;         /* Fondo de tarjetas y contenedores (blanco puro) */
+    --bg3: #f0f4f8;         /* Fondo secundario sutil para banners y tablas */
+    --border: rgba(0,0,0,0.1); /* Bordes más marcados para tema claro */
+    --border2: rgba(0,0,0,0.15);
+    --text: #1e293b;        /* Texto principal oscuro para contraste */
+    --muted: #64748b;       /* Texto secundario (gris pizarra) */
+    
+    /* Colores de acento ajustados para mejor legibilidad en fondo claro */
+    --accent: #2563eb;      /* Azul EU */
+    --accent2: #059669;     /* Verde esmeralda */
+    --accent3: #d97706;     /* Ámbar */
+    --accent4: #dc2626;     /* Rojo */
+    --accent5: #7c3aed;     /* Púrpura */
+    
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border2);
+    padding: 3rem 4rem 2.5rem;
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    /* Gradiente actualizado para tema claro */
+    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    /* Ajuste de transparencia para tema claro */
+    background: rgba(37,99,235,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(37,99,235,0.25);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+    font-family: var(--mono);
+  }
+
+  .meta-bar {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+
+  .meta-item span.dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: inline-block;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 4rem;
+  }
+
+  .section {
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  p { margin-bottom: 1rem; color: #475569; }
+
+  /* SCOPE CARDS */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .scope-card {
+    background: var(--bg2);
+    padding: 1.25rem 1.5rem;
+    position: relative;
+  }
+
+  .scope-card .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .scope-card h3 { margin-bottom: 0.4rem; font-size: 0.9rem; }
+  .scope-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  .scope-card .badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+
+  /* Badges adaptados al tema claro */
+  .badge-blue { background: rgba(37,99,235,0.1); color: var(--accent); border: 1px solid rgba(37,99,235,0.2); }
+  .badge-green { background: rgba(5,150,105,0.1); color: var(--accent2); border: 1px solid rgba(5,150,105,0.2); }
+  .badge-amber { background: rgba(217,119,6,0.1); color: var(--accent3); border: 1px solid rgba(217,119,6,0.2); }
+  .badge-red { background: rgba(220,38,38,0.1); color: var(--accent4); border: 1px solid rgba(220,38,38,0.2); }
+  .badge-purple { background: rgba(124,58,237,0.1); color: var(--accent5); border: 1px solid rgba(124,58,237,0.2); }
+
+  /* ASSURANCE LEVEL BANNER */
+  .assurance-banner {
+    background: var(--bg3);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .assurance-banner .icon {
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--accent);
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .assurance-banner p { margin: 0; font-size: 14px; }
+  .assurance-banner strong { color: var(--text); }
+
+  /* LAYERS DIAGRAM */
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 2rem;
+  }
+
+  .layer {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .layer-label {
+    background: var(--bg3);
+    padding: 0.8rem 1rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+  }
+
+  .layer-content {
+    padding: 0.8rem 1.2rem;
+    font-size: 13px;
+  }
+
+  .layer-content strong { color: var(--text); font-weight: 500; }
+  .layer-content span { color: var(--muted); }
+
+  .layer-scheme {
+    padding: 0.8rem 1rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    border-left: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* REQS ACCORDION */
+  .req-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .req-header {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    gap: 12px;
+    transition: background 0.15s;
+  }
+
+  .req-header:hover { background: var(--bg3); }
+
+  .req-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .req-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .req-count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .req-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.25rem 1rem calc(44px + 12px + 1rem);
+  }
+
+  .req-body.open { display: block; }
+
+  .req-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .req-body li {
+    font-size: 13px;
+    color: #475569;
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .req-body li::before {
+    content: '—';
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .req-body .note {
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--bg3);
+    border-left: 2px solid var(--accent3);
+    font-size: 12px;
+    color: var(--text);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .req-body .note strong { color: var(--accent3); font-weight: 600; }
+
+  /* PHASE TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: var(--border2);
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    position: relative;
+  }
+
+  .phase-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .phase-body h3 { margin-bottom: 0.3rem; }
+  .phase-body p { font-size: 13px; margin-bottom: 0.5rem; color: var(--muted); }
+
+  .phase-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+
+  .ptag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    background: var(--bg2);
+  }
+
+  /* TECH REQUIREMENTS TABLE */
+  .tech-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-table th {
+    background: var(--bg3);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.6rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .tech-table td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: #475569;
+  }
+
+  .tech-table tr:last-child td { border-bottom: none; }
+  .tech-table tr:hover td { background: rgba(0,0,0,0.02); }
+
+  .tech-table td:first-child { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 160px; }
+  .tech-table td:nth-child(2) { color: var(--text); font-weight: 500; }
+
+  .pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-right: 4px;
+  }
+
+  /* MONITORING GRID */
+  .monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .monitor-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+
+  .monitor-card .actor {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .monitor-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .monitor-card li {
+    font-size: 13px;
+    color: #475569;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .monitor-card li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-weight: bold;
+  }
+
+  /* VULN SECTION */
+  .vuln-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .vuln-step {
+    flex: 1;
+    padding: 1rem;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .vuln-step:last-child { border-right: none; }
+
+  .vuln-step .step-n {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .vuln-step h4 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .vuln-step p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* STANDARDS TABLE */
+  .std-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .std-item {
+    display: grid;
+    grid-template-columns: 220px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    font-size: 13px;
+  }
+
+  .std-item .std-ref {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .std-item .std-desc { color: var(--text); }
+
+  .std-item .std-area {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .callout.warn {
+    border-left: 3px solid var(--accent3);
+  }
+
+  .callout.info {
+    border-left: 3px solid var(--accent);
+  }
+
+  .callout p { margin: 0; font-size: 13px; color: var(--text); }
+  .callout p strong { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg2);
+  }
+
+  @media (max-width: 768px) {
+    header, .container, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .scope-grid { grid-template-columns: 1fr; }
+    .monitor-grid { grid-template-columns: 1fr; }
+    .layer { grid-template-columns: 1fr; }
+    .layer-label { border-right: none; border-bottom: 1px solid var(--border); }
+    .layer-scheme { border-left: none; border-top: 1px solid var(--border); }
+    .std-item { grid-template-columns: 1fr; }
+    .vuln-flow { flex-direction: column; }
+    .vuln-step { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">ENISA · BORRADOR PÚBLICO · MARZO 2026</div>
+  <h1>Esquema Europeo de Certificación de Ciberseguridad<br>para la Cartera Digital de Identidad (EUDIW)</h1>
+  <p>Análisis técnico — Versión 0.4.614 (Candidate Scheme) + 0.5.614 (Security Requirements)</p>
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span> Nivel de garantía: HIGH (CSA Art. 52(7))</div>
+    <div class="meta-item"><span class="dot"></span> Base legal: eIDAS Art. 5c(2)</div>
+    <div class="meta-item"><span class="dot"></span> Organismo: ENISA</div>
+    <div class="meta-item"><span class="dot"></span> Estado: Opinión ECCG + Consulta pública</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">01 — Ámbito de certificación</div>
+
+    <div class="assurance-banner">
+      <div class="icon">[!]</div>
+      <div>
+        <p><strong>Nivel de garantía obligatorio: HIGH</strong> — Todos los certificados EUDIW se emiten únicamente al nivel de garantía "alto" del Cybersecurity Act. No existe nivel medio ni básico. El objetivo es resistir ataques de actores con recursos avanzados y alta sofisticación técnica (incluidos actores estado-nación).</p>
+      </div>
+    </div>
+
+    <p>El esquema certifica <strong>servicios ICT</strong>, no productos. Hay cuatro tipos de servicio certificables de forma independiente o combinada:</p>
+
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="num">2(a)</div>
+        <h3>Solución de wallet + esquema eID completo</h3>
+        <p>Cubre la provisión y operación íntegra: app/sistema de wallet más el esquema de identificación electrónica bajo el que se proporciona. Corresponde al objeto de certificación de Art. 5c(1) eIDAS.</p>
+        <span class="badge badge-blue">Ámbito máximo</span>
+      </div>
+      <div class="scope-card">
+        <div class="num">2(b)</div>
+        <h3>Solución de wallet (standalone)</h3>
+        <p>Solo la implementación del wallet y el servicio que la gestiona. Típicamente el proveedor de wallet (puede ser empresa privada o entidad pública). Incluye wallet instance y wallet services.</p>
+        <span class="badge badge-green">Proveedor wallet</span>
+      </div>
+      <div class="scope-card">
+        <div class="num">2(c)</div>
+        <h3>Servicio de provisión de PID</h3>
+        <p>Onboarding de usuarios, activación, entrega y revocación del dato de identidad personal (PID). Debe cumplir los requisitos de nivel de garantía "alto" de CIR (EU) 2015/1502.</p>
+        <span class="badge badge-amber">Emisor de identidad</span>
+      </div>
+      <div class="scope-card">
+        <div class="num">2(d)</div>
+        <h3>Servicio de validación</h3>
+        <p>Verificación de la validez de wallet units y relying parties. Asignado al Estado Miembro por Art. 5a(8) eIDAS. Puede ser certificado independientemente del proveedor de wallet.</p>
+        <span class="badge badge-purple">Validación</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">02 — Sistema de certificación por capas</div>
+
+    <p>La certificación no es monolítica. Funciona como un <strong>sistema en capas</strong> (ISO 17067): cada componente se certifica con el esquema más adecuado y los resultados se componen en el certificado EUDIW final.</p>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-label">Capa 1 — Componentes HW/SW críticos</div>
+        <div class="layer-content">
+          <strong>WSCD (Wallet Secure Cryptographic Device) y WSCA (App):</strong>
+          <span> Almacenamiento y proceso de activos críticos (claves privadas, PID). Resistencia a atacante con potencial de ataque alto.</span>
+        </div>
+        <div class="layer-scheme" style="color: var(--accent4);"><span class="pill badge-red">EUCC AVA_VAN.5</span></div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Capa 2 — Wallet instance / App móvil</div>
+        <div class="layer-content">
+          <strong>Aplicación móvil o web del usuario:</strong>
+          <span> Dispositivo del usuario fuera del ámbito de certificación. Se compensan sus limitaciones con medidas específicas en la app y gestión de fraude.</span>
+        </div>
+        <div class="layer-scheme" style="color: var(--accent3);"><span class="pill badge-amber">EUDIW + CRA*</span></div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Capa 3 — Servicios ICT del proveedor</div>
+        <div class="layer-content">
+          <strong>Wallet services, PID provider services, validation services:</strong>
+          <span> Evaluados bajo criterios EUDIW. Basados en ETSI EN 319 401 + requisitos específicos de wallet.</span>
+        </div>
+        <div class="layer-scheme" style="color: var(--accent2);"><span class="pill badge-green">EUDIW core</span></div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Capa 4 — ISMS del proveedor</div>
+        <div class="layer-content">
+          <strong>Sistema de gestión de la seguridad de la información:</strong>
+          <span> Puede reutilizarse si el proveedor ya es TSP cualificado, tiene ISO 27001, o cumple NIS2. Basado en ETSI EN 319 401 v3.2.1.</span>
+        </div>
+        <div class="layer-scheme" style="color: var(--accent5);"><span class="pill badge-purple">Reutilizable</span></div>
+      </div>
+      <div class="layer">
+        <div class="layer-label">Capa 5 — Conformidad funcional</div>
+        <div class="layer-content">
+          <strong>Testing de conformidad con estándares técnicos:</strong>
+          <span> ISO/IEC 18013-5, OpenID4VC, SD-JWT, OID4VCI, etc. Cubre amenazas funcionales (ej. MitM). La certificación CSA se centra en lo que el testing funcional no cubre.</span>
+        </div>
+        <div class="layer-scheme" style="color: var(--muted);"><span class="pill" style="border:1px solid var(--border2)">Conformance testing</span></div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <p><strong>Principio clave:</strong> La certificación EUDIW actúa como <strong>orquestador</strong>. El CAB evalúa si el conjunto de certificados componentes + actividades propias de evaluación demuestran suficientemente que los riesgos del risk register de CIR (EU) 2024/2981 están mitigados.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">03 — Requisitos de seguridad detallados (SecReq v0.5)</div>
+
+    <p>El documento de requisitos de seguridad parte de <strong>ETSI EN 319 401</strong> como base y añade capas específicas para wallets. Los requisitos se dividen en implementación (auditoría/inspección) y funcionales (testing). Haz clic en cada bloque para ver el detalle.</p>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§5–6</div>
+        <div class="req-title">Gestión de riesgos y políticas</div>
+        <div class="req-count">3 políticas requeridas ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Risk Assessment documentado y alineado con el risk register de CIR (EU) 2024/2981 Annex I</li>
+          <li>Wallet Service Practice Statement (equivalente al CPS de una CA): describe arquitectura, controles y justificación de cobertura de riesgos</li>
+          <li>Términos y condiciones para usuarios y relying parties</li>
+          <li>Política de seguridad de la información y de redes (alineada con ETSI EN 319 401 §7.2)</li>
+        </ul>
+        <div class="note"><strong>Evaluación:</strong> Auditoría documental + verificación de razonamiento. El CAB debe validar que si el servicio opera según la documentación, los riesgos quedan cubiertos.</div>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§7.1–7.3</div>
+        <div class="req-title">Organización, personas y activos</div>
+        <div class="req-count">5 dominios ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Segregación de funciones entre roles críticos (emisión, administración, auditoría)</li>
+          <li>Fiabilidad del personal: background checks, formación continua, concienciación</li>
+          <li>Clasificación de activos del wallet ecosystem (claves, PID, WUA, certificados)</li>
+          <li>Gestión de soportes de almacenamiento: borrado seguro, trazabilidad, custodia</li>
+          <li>Procedimientos de alta, baja y cambio de rol de personal con acceso privilegiado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§7.4–7.5</div>
+        <div class="req-title">Control de acceso y criptografía</div>
+        <div class="req-count">6 requisitos clave ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Identificación fuerte de todos los sujetos con acceso a sistemas de producción</li>
+          <li>Autenticación multifactor (MFA) obligatoria para cuentas privilegiadas y de administración de sistemas</li>
+          <li>Sistemas de administración aislados del entorno de producción general</li>
+          <li>Controles criptográficos: algoritmos aprobados, gestión de ciclo de vida de claves, HSMs para claves de alta criticidad</li>
+          <li>Restricción de cuentas de servicio y cuentas compartidas en entornos críticos</li>
+          <li>Revisión periódica de derechos de acceso (recertificación)</li>
+        </ul>
+        <div class="note"><strong>Nota:</strong> El WSCA (donde se gestionan las claves de la wallet unit) debe estar certificado por separado con resistencia a atacante de alto potencial (típicamente EUCC AVA_VAN.5). El EUDIW no cubre directamente este componente.</div>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§7.6–7.8</div>
+        <div class="req-title">Seguridad física, operacional y de redes</div>
+        <div class="req-count">4 áreas ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Seguridad física de instalaciones: control de acceso físico, CCTV, protección de servidores de clave</li>
+          <li>Seguridad operacional: hardening de sistemas, gestión de cambios, separación de entornos (dev/test/prod)</li>
+          <li>Seguridad de red: segmentación, firewalls, IDS/IPS, protección perimetral de los servicios de wallet</li>
+          <li>Comunicaciones seguras: TLS requerido, recomendaciones específicas en los estándares técnicos (ver HAIP)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§7.9</div>
+        <div class="req-title">Gestión de vulnerabilidades, incidentes y fraude</div>
+        <div class="req-count">6 sub-procesos ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Monitorización y logging centralizado con retención definida; correlación de eventos de seguridad</li>
+          <li>Proceso de respuesta a incidentes documentado y ensayado (playbooks)</li>
+          <li>Clasificación y notificación de incidentes a autoridades supervisoras (NCCA)</li>
+          <li>Revisiones post-incidente (post-mortems) obligatorias para incidentes de seguridad relevantes</li>
+          <li>Coordinated Vulnerability Disclosure (CVD): proceso formal de reporte, análisis de impacto, remediación y publicación coordinada</li>
+          <li><strong>Gestión de fraude [nuevo]:</strong> Proceso específico para wallets móviles que complementa la gestión de vulnerabilidades. Los dispositivos de usuario no se certifican, por lo que se necesita detección activa de comportamientos anómalos y patrones de fraude a nivel de servicio.</li>
+        </ul>
+        <div class="note"><strong>Especificidad wallet:</strong> La gestión de fraude es un requisito diferenciador respecto a otros esquemas de certificación. Abarca detección de wallet clonadas, abuso de credenciales y presentaciones fraudulentas de PID.</div>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§7.11–7.14</div>
+        <div class="req-title">BCP, terminación y cadena de suministro</div>
+        <div class="req-count">4 dominios ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li>Business Continuity Plan (BCP) y Disaster Recovery (DR) documentados y probados; RPO/RTO definidos</li>
+          <li>Plan de terminación del servicio: qué pasa con los wallets activos si el proveedor cesa su operación (revocación de WUAs, migración, comunicación)</li>
+          <li>Política de cadena de suministro: evaluación de proveedores críticos, incluyendo proveedores cloud</li>
+          <li>Acuerdos con terceros: SLAs de seguridad, derechos de auditoría, responsabilidad en caso de incidente</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§8</div>
+        <div class="req-title">Requisitos técnicos del Wallet Unit</div>
+        <div class="req-count">5 sub-áreas ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li><strong>Ciclo de vida:</strong> Activación, gestión, suspensión y revocación de wallet units. El proveedor debe poder revocar unidades comprometidas en tiempo definido.</li>
+          <li><strong>Emisión y gestión de PID/EAA:</strong> Protocolos de issuance (OID4VCI), gestión segura en el wallet, revocación (Token Status List). Verificación de que el PID llega solo al wallet autorizado.</li>
+          <li><strong>Presentación de credenciales:</strong> Presentación selectiva (SD-JWT, mDL), protección frente a replay attacks, consentimiento explícito del usuario, verificación de relying party autorizada.</li>
+          <li><strong>Autenticación de usuario:</strong> Requerida en operaciones críticas (presentación de PID). Debe alcanzar el nivel de garantía "alto" de eIDAS (binding biométrico o PIN con hardware-backed keystore). No puede delegarse únicamente al OS del dispositivo.</li>
+          <li><strong>Comprobaciones de autenticidad:</strong> Verificación de trust anchors, comprobación de revocación de WUAs, validación de relying parties contra listas de confianza.</li>
+        </ul>
+        <div class="note"><strong>Wallet instance (app móvil):</strong> Protección de activos en entorno no confiable (sin certificación del dispositivo). Requiere defensa en profundidad: detección de rooting/jailbreak, certificate pinning, anti-tampering, key attestation.</div>
+      </div>
+    </div>
+
+    <div class="req-block">
+      <div class="req-header" onclick="toggle(this)">
+        <div class="req-num">§9–10</div>
+        <div class="req-title">Wallet services y servicios del PID provider</div>
+        <div class="req-count">4 procesos ▾</div>
+      </div>
+      <div class="req-body">
+        <ul>
+          <li><strong>Activación y monitorización de wallet units:</strong> El servicio de backend activa wallets, emite Wallet Unit Attestations (WUAs) y monitoriza el estado de las unidades activas.</li>
+          <li><strong>Emisión y gestión de WUAs:</strong> Protocolo de emisión de attestations de wallet unit, renovación, suspensión. Los WUAs son la raíz de confianza del ecosistema.</li>
+          <li><strong>Issuance de PID (como medio eID):</strong> Onboarding del usuario a nivel de garantía "alto" (verificación de identidad con documento físico + biometría o equivalente). Binding del PID a la wallet unit del usuario.</li>
+          <li><strong>Gestión y revocación de PID:</strong> Actualización de datos (cambio de nombre, expiración del documento), revocación inmediata ante compromiso. SLA de revocación definido y auditado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">04 — Proceso de evaluación y certificación</div>
+
+    <div class="timeline">
+      <div class="phase">
+        <div class="phase-num" style="color: var(--accent);">P1</div>
+        <div class="phase-body">
+          <h3>Preparación</h3>
+          <p>El candidato elabora el paquete de evidencias: arquitectura del servicio, risk assessment, justificación de cobertura de riesgos, control framework, y certificaciones previas de componentes (WSCA, ISMS).</p>
+          <div class="phase-tags">
+            <span class="ptag">Arquitectura documentada</span>
+            <span class="ptag">Risk assessment</span>
+            <span class="ptag">Certificados componentes</span>
+            <span class="ptag">Control framework</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-num" style="color: var(--accent2);">P2</div>
+        <div class="phase-body">
+          <h3>Evaluación — Fase 1 (Stage 1)</h3>
+          <p>El CAB revisa documentación. Evalúa el diseño del servicio (design evaluation) y el risk assessment. Determina si la arquitectura propuesta cubre todos los riesgos. Define el plan de evaluación de la fase 2.</p>
+          <div class="phase-tags">
+            <span class="ptag">Design evaluation</span>
+            <span class="ptag">Risk assessment review</span>
+            <span class="ptag">Plan de evaluación F2</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-num" style="color: var(--accent3);">P3</div>
+        <div class="phase-body">
+          <h3>Evaluación — Fase 2 (Stage 2)</h3>
+          <p>Evaluación técnica principal. Va más allá de una auditoría ISMS tradicional. Basada en CEN TS 18072 (extendida a servicios ICT). Incluye las actividades requeridas por el CSA para nivel "alto".</p>
+          <div class="phase-tags">
+            <span class="ptag">Auditoría técnica profunda</span>
+            <span class="ptag">Testing funcional de seguridad</span>
+            <span class="ptag">Vulnerability assessment</span>
+            <span class="ptag">Penetration testing</span>
+            <span class="ptag">Composition analysis</span>
+          </div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-num" style="color: var(--accent4);">P4</div>
+        <div class="phase-body">
+          <h3>Mantenimiento del certificado</h3>
+          <p>Vigilancia continua bajo responsabilidad compartida: titular del certificado, CAB y NCCA. Evaluación de vigilancia anual con verificación de procesos clave y revisión del vulnerability assessment.</p>
+          <div class="phase-tags">
+            <span class="ptag">Evaluación vigilancia anual</span>
+            <span class="ptag">Monitorización continua</span>
+            <span class="ptag">Gestión CVD</span>
+            <span class="ptag">Reporte de incidentes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Sobre el penetration testing:</strong> El esquema requiere vulnerability assessment y pentest como parte de la fase 2 (Art. 52(7) CSA para nivel "alto"). Los resultados deben incluirse en el informe de certificación. En el mantenimiento anual se revisa si el vulnerability assessment sigue siendo válido o requiere actualización.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">05 — Gestión de vulnerabilidades y disclosure</div>
+
+    <div class="vuln-flow">
+      <div class="vuln-step">
+        <div class="step-n">PASO 1</div>
+        <h4>Detección</h4>
+        <p>Interna o reporte externo vía CVD. El titular debe tener canal público de reporte.</p>
+      </div>
+      <div class="vuln-step">
+        <div class="step-n">PASO 2</div>
+        <h4>Análisis de impacto</h4>
+        <p>Vulnerability Impact Analysis (VIA): alcance, explotabilidad, activos afectados. Plazo definido.</p>
+      </div>
+      <div class="vuln-step">
+        <div class="step-n">PASO 3</div>
+        <h4>Notificación</h4>
+        <p>Al CAB y a la NCCA. La autoridad decide si suspender el certificado según la severidad.</p>
+      </div>
+      <div class="vuln-step">
+        <div class="step-n">PASO 4</div>
+        <h4>Remediación</h4>
+        <p>Plan y plazo de remediación acordado. El CAB verifica la corrección.</p>
+      </div>
+      <div class="vuln-step">
+        <div class="step-n">PASO 5</div>
+        <h4>Publicación</h4>
+        <p>Coordinated disclosure pública una vez mitigada. La NCCA puede forzar publicación.</p>
+      </div>
+    </div>
+
+    <div class="monitor-grid">
+      <div class="monitor-card">
+        <div class="actor" style="color: var(--accent);">Titular del certificado</div>
+        <ul>
+          <li>Monitorización continua del servicio</li>
+          <li>Reporte de incidentes y vulnerabilidades</li>
+          <li>Actualización de documentación ante cambios</li>
+          <li>Gestión de fraude activa</li>
+          <li>Conservar registros de evaluación</li>
+        </ul>
+      </div>
+      <div class="monitor-card">
+        <div class="actor" style="color: var(--accent2);">CAB (Organismo de certificación)</div>
+        <ul>
+          <li>Evaluaciones de vigilancia anuales</li>
+          <li>Revisión de vulnerability assessments</li>
+          <li>Notificación a NCCA de no conformidades</li>
+          <li>Decisión de suspensión de certificado</li>
+          <li>Reporte anual a NCCA</li>
+        </ul>
+      </div>
+      <div class="monitor-card">
+        <div class="actor" style="color: var(--accent3);">NCCA (Autoridad nacional)</div>
+        <ul>
+          <li>Supervisión del CAB y del titular</li>
+          <li>Autorización adicional del CAB (competencia)</li>
+          <li>Peer assessment entre NCCAs europeas</li>
+          <li>Puede ordenar suspensión o retirada</li>
+          <li>Publica información en portal ENISA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">06 — Estándares y especificaciones técnicas de referencia</div>
+
+    <div class="std-list">
+      <div class="std-item">
+        <span class="std-ref">ETSI EN 319 401 v3.2.1</span>
+        <span class="std-desc">Base de requisitos para proveedores de servicios. Columna vertebral del SecReq.</span>
+        <span class="std-area">ISMS / Org</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">ISO/IEC 15408 (Common Criteria)</span>
+        <span class="std-desc">Criterios de evaluación para componentes HW/SW críticos (WSCD, WSCA).</span>
+        <span class="std-area">HW/SW eval</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">CEN TS 18072</span>
+        <span class="std-desc">Requisitos para CABs que certifican servicios cloud/ICT. Base metodológica de la evaluación fase 2.</span>
+        <span class="std-area">CAB / Metodología</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">ISO/IEC 18013-5:2021</span>
+        <span class="std-desc">mDL (Mobile Driving Licence). Referenciado en 3 CIRs. Protocolo de presentación offline y online.</span>
+        <span class="std-area">Protocolo wallet</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">OpenID4VCI / OID4VP 1.0</span>
+        <span class="std-desc">Protocolos de issuance y presentación de credenciales verificables. Base del flujo de wallet online.</span>
+        <span class="std-area">Protocolo issuance</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">SD-JWT / SD-JWT-VC</span>
+        <span class="std-desc">Selective Disclosure para JWT. Permite presentación parcial de atributos del PID.</span>
+        <span class="std-area">Privacidad / Datos</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">ETSI TS 119 431-1 / 119 432</span>
+        <span class="std-desc">Firma remota y QSCD remoto. Relevante si el WSCA es un servicio remoto (cloud HSM).</span>
+        <span class="std-area">Firma remota</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">CIR (EU) 2024/2981</span>
+        <span class="std-desc">Certificación de EUDI Wallets (IA). Define el risk register (Annex I) que es el mapa de amenazas de referencia.</span>
+        <span class="std-area">Marco legal</span>
+      </div>
+      <div class="std-item">
+        <span class="std-ref">EN 17640:2022 (FiTCEM)</span>
+        <span class="std-desc">Metodología de evaluación de ciberseguridad de tiempo fijo para productos ICT.</span>
+        <span class="std-area">Metodología eval</span>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Estado de los estándares:</strong> Los actos de implementación que listan las especificaciones técnicas funcionales <strong>están en revisión</strong> en este momento (Q1 2026). Los requisitos del SecReq son preliminares y deberán actualizarse una vez se publiquen los actos revisados. El esquema definitivo puede variar.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">07 — No conformidades y consecuencias</div>
+
+    <table class="tech-table">
+      <thead>
+        <tr>
+          <th>Situación</th>
+          <th>Hallazgo</th>
+          <th>Consecuencia</th>
+          <th>Actores</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vulnerabilidad crítica detectada</td>
+          <td>No conformidad mayor del servicio certificado</td>
+          <td>Suspensión del certificado hasta remediación verificada</td>
+          <td>CAB + NCCA</td>
+        </tr>
+        <tr>
+          <td>Cambio significativo en arquitectura no notificado</td>
+          <td>No conformidad del titular</td>
+          <td>Requerimiento de re-evaluación o retirada del certificado</td>
+          <td>CAB + NCCA</td>
+        </tr>
+        <tr>
+          <td>Incidente de seguridad mayor no reportado</td>
+          <td>Incumplimiento de obligaciones del titular</td>
+          <td>Suspensión + posible retirada del certificado</td>
+          <td>NCCA</td>
+        </tr>
+        <tr>
+          <td>Vigilancia anual negativa</td>
+          <td>No conformidad de mantenimiento</td>
+          <td>Plan correctivo + re-evaluación en plazo definido</td>
+          <td>CAB</td>
+        </tr>
+        <tr>
+          <td>CAB no cumple requisitos de acreditación</td>
+          <td>No conformidad del organismo de certificación</td>
+          <td>Suspensión de la notificación del CAB; los certificados emitidos quedan en revisión</td>
+          <td>NCCA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <span>EUDIW Certification Scheme v0.4.614 + SecReq v0.5.614 · ENISA · Marzo 2026</span>
+  <span>Borrador para opinión ECCG y consulta pública · certification@enisa.europa.eu</span>
+</footer>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    body.classList.toggle('open');
+    const count = header.querySelector('.req-count');
+    if (body.classList.contains('open')) {
+      count.textContent = count.textContent.replace('▾', '▴');
+    } else {
+      count.textContent = count.textContent.replace('▴', '▾');
+    }
+  }
+</script>
+
+</body>
+</html>
